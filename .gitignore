@@ -1,0 +1,22 @@
+# Thu vien
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# File chua mk, key
+.env
+server/.env
+
+# Ban build sp
+dist/
+build/
+
+# Error
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cau hinh
+.vscode/
+.idea/
+.DS_Store
