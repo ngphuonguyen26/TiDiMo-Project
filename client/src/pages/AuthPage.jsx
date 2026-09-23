@@ -1,6 +1,7 @@
 //code lai toan bo
 import { useState } from 'react';
 import axios from 'axios';
+import styles from './AuthPage.module.css'; //style css cho jsx
 
 function AuthPage({ onLoginSuccess }) {
   const [isLogin, setIsLogin] = useState(true); // true: Login, false: Register
@@ -37,116 +38,73 @@ function AuthPage({ onLoginSuccess }) {
       setMessage(err.response?.data?.message || 'Có lỗi xảy ra');
     }
   };
-
   return (
-    <div style={{
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      minHeight: '80vh',
-      backgroundColor: '#f8fafc',
-      fontFamily: 'sans-serif'
-    }}>
-      <div style={{
-        width: '100%',
-        maxWidth: '400px',
-        backgroundColor: '#fff',
-        padding: '32px',
-        borderRadius: '12px',
-        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)'
-      }}>
-        <h2 style={{ textAlign: 'center', margin: '0 0 8px 0', color: '#0f172a' }}>
-          {isLogin ? 'Chào mừng trở lại' : 'Tạo tài khoản mới'}
+    <div className={styles.container}>
+      <div className={styles.card}>
+        <h2 className={styles.title}>
+          {isLogin ? 'Chào mừng quay trở lại' : 'Tạo tài khoản mới'}
         </h2>
-        <p style={{ textAlign: 'center', color: '#64748b', fontSize: '14px', marginBottom: '24px' }}>
-          {isLogin ? 'Đăng nhập để lên lịch trình du lịch' : 'Khám phá các điểm đến cùng TiDiMo'}
+        <p className={styles.subtitle}>
+          {isLogin ? 'Đăng nhập để lên lịch trình du lịch' : 'Khám phá các điểm đến cùng Tidimo'}
         </p>
+        
+        {/* {message && (
+          <div>
 
-        {message && (
-          <div style={{
-            padding: '10px',
-            marginBottom: '16px',
-            borderRadius: '6px',
-            backgroundColor: isError ? '#fee2e2' : '#dcfce7',
-            color: isError ? '#dc2626' : '#16a34a',
-            fontSize: '14px',
-            textAlign: 'center'
-          }}>
-            {message}
           </div>
-        )}
+        )} */}
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <form  className={styles.form} onSubmit={handleSubmit}>
           {!isLogin && (
-            <div>
-              <label style={{ fontSize: '14px', fontWeight: '500', color: '#334155' }}>Họ và tên</label>
-              <input
-                type="text"
-                name="full_name"
-                required
+            <div className={styles.t1}>
+              <label  className={styles.label1}>Họ và tên</label>
+              <input className={styles.inputname}
+                type='text' name="full_name" required 
                 value={formData.full_name}
                 onChange={handleChange}
-                placeholder="Nguyễn Văn A"
-                style={{ width: '100%', padding: '10px', marginTop: '6px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+                placeholder='Nguyen Van A'
+              
               />
             </div>
           )}
 
-          <div>
-            <label style={{ fontSize: '14px', fontWeight: '500', color: '#334155' }}>Email</label>
-            <input
-              type="email"
-              name="email"
-              required
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="example@gmail.com"
-              style={{ width: '100%', padding: '10px', marginTop: '6px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+          <div  className={styles.t1}>
+            <label className={styles.label2} >Email</label>
+            <input type ="email" 
+            name="email" className={styles.input} 
+            required
+            value={formData.email}
+            onChange={handleChange}
+            placeholder='example@gmail.com'
             />
           </div>
-
-          <div>
-            <label style={{ fontSize: '14px', fontWeight: '500', color: '#334155' }}>Mật khẩu</label>
-            <input
-              type="password"
-              name="password"
-              required
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="••••••••"
-              style={{ width: '100%', padding: '10px', marginTop: '6px', borderRadius: '6px', border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
-            />
+          
+          <div  className={styles.t1}>
+          <label  className={styles.label3} >Mật khẩu</label>
+          <input type="password" 
+            name="password" 
+            className={styles.password}
+            required
+            value={formData.password}
+            onChange={handleChange}
+            placeholder='******' />
+          
           </div>
-
-          <button
-            type="submit"
-            style={{
-              padding: '12px',
-              backgroundColor: '#0284c7',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '6px',
-              fontWeight: '600',
-              cursor: 'pointer',
-              marginTop: '8px'
-            }}
-          >
-            {isLogin ? 'Đăng nhập' : 'Đăng ký ngay'}
+          <button type="submit" className={styles.submitBtn}>
+            {isLogin ? "Đăng nhập" : "Đăng ký ngay"}
           </button>
         </form>
-
-        <div style={{ marginTop: '20px', textAlign: 'center', fontSize: '14px', color: '#64748b' }}>
-          {isLogin ? 'Chưa có tài khoản?' : 'Đã có tài khoản?'}{' '}
-          <span
-            onClick={() => { setIsLogin(!isLogin); setMessage(''); }}
-            style={{ color: '#0284c7', fontWeight: '600', cursor: 'pointer' }}
-          >
+        <div className={styles.spanlogres}>
+          {isLogin ? 'Chưa có tài khoản' : 'Đã có tài khoản'} {' '}
+          <span className={styles.span} onClick={() => {setIsLogin(!isLogin); setMessage('');}}>
             {isLogin ? 'Đăng ký' : 'Đăng nhập'}
           </span>
         </div>
       </div>
     </div>
   );
+ 
+  
 }
 
 export default AuthPage;

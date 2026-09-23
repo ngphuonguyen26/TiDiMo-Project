@@ -1,0 +1,76 @@
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    background-color: #f8fafc;
+    font-family: sans-serif;
+}
+.card {
+    width: 100%;
+    max-width: 400px;
+    background-color: #fff;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.title {
+    text-align: center;
+    margin: 0 0 8px 0;
+    color: #0f172a;
+}
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 24px;
+
+}
+.t1 {
+    display: block;
+    text-align: left;
+}
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.inputname, .input, .password {
+    cursor: pointer;
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 16px;
+    border: 1px solid #cbd5e1;
+    box-sizing: border-box;
+
+}
+
+.submitBtn {
+    padding: 12px;
+    background-color: #0284c7;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+.label1, .label2, .label3 {
+    
+    font-size: 14px;
+    font-weight: 600;
+    color:#334155;
+}
+.spanlogres {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+.span {
+    color: #0284c7;
+    font-weight: 600;
+    cursor: pointer;
+}
