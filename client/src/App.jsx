@@ -1,16 +1,28 @@
 import { useState, useEffect } from 'react';
+import axios from 'axios';
 import AuthPage from './pages/AuthPage';
+import TarotWidget from './components/TarotWidget';
+import './App.css';
+
 
 function App() {
+  const [places, setPlaces] = useState([]);
   const [currentUser, setCurrentUser] = useState(null);
   const [view, setView] = useState('home'); // 'home' hoặc 'auth'
 
+  //kiem tra trang thai dang nhap
   useEffect(() => {
     // Kiểm tra xem user đã lưu trong localStorage chưa
     const savedUser = localStorage.getItem('user');
     if (savedUser) {
       setCurrentUser(JSON.parse(savedUser));
     }
+
+    //tai danh sach dia diem tu mysql
+    axios.get('http://localhost:5000/api/places')
+      .then(res => setPlaces(res.data.data))
+      .catch(err => console.error('Loi lay du lieu dia diem: ',err));
+
   }, []);
 
   const handleLogout = () => {
@@ -21,53 +33,84 @@ function App() {
   };
 
   return (
-    <div>
-      {/* Navbar đơn giản */}
-      <nav style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: '16px 32px',
-        borderBottom: '1px solid #e2e8f0',
-        backgroundColor: '#fff'
-      }}>
-        <h2 style={{ margin: 0, color: '#0284c7', cursor: 'pointer' }} onClick={() => setView('home')}>
-          TiDiMo Travel
-        </h2>
+    <div className='divnav'>
+      <nav className='nav'>
+        
+          <h2 onClick={() => setView('home')}>Tidimo</h2>
+          <ul className='navbar'>
+            <li className='sp1'>Trang chủ</li>
+            <li className='sp2'>Bản đồ & Bộ sưu tập</li>
+            <li className='sp3'>Sổ tay & Quỹ</li>
+          </ul>
+        
+        {/*User / Login*/}
         <div>
           {currentUser ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <div className='divspan'>
               <span>Xin chào, <strong>{currentUser.full_name}</strong></span>
-              <button
-                onClick={handleLogout}
-                style={{ padding: '8px 14px', borderRadius: '6px', border: '1px solid #cbd5e1', cursor: 'pointer', background: 'transparent' }}
-              >
-                Đăng xuất
-              </button>
+              <button onClick={handleLogout}>Đăng xuất</button>
             </div>
           ) : (
-            <button
-              onClick={() => setView('auth')}
-              style={{ padding: '8px 16px', borderRadius: '6px', backgroundColor: '#0284c7', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: '500' }}
-            >
-              Đăng nhập / Đăng ký
+            <button className='signBtn'onClick={() => setView('auth')}>
+              Đăng nhập
             </button>
           )}
         </div>
       </nav>
-
-      {/* Nội dung thay đổi tùy view */}
+      
+      {/*Trang chinh hien thi noi dung*/}
       {view === 'auth' ? (
         <AuthPage onLoginSuccess={(user) => {
           setCurrentUser(user);
           setView('home');
         }} />
       ) : (
-        <div style={{ padding: '40px 20px', textAlign: 'center' }}>
-          <h1>Chào mừng đến với TiDiMo Travel</h1>
-          <p>Màn hình Homepage với Banner, Thanh tìm kiếm và Bộ lọc sẽ được ráp vào đây.</p>
-        </div>
-      )}
+        <main>
+          <div className='div1'>
+            <section>
+              {/* {Banner hien thi dia diem noi bat} */}
+              <div className='div11'>
+                <span>✦ Điểm đến tuần này</span>
+                <h1>Cầu vàng: Tọa độ "sống ảo" khiến du khách mê mẩn</h1>
+                <p>Khám phá những góc check-in ít người biết và thưởng thức ẩm thực theo phong cách du lịch chậm.</p>  
+              </div>
+
+              {/* Vibe tag kham pha */}
+              <div className='div12'>
+                {['Tất cả', '#QuánLâuĐời', '#MustTry', '#ReviewTikTok', '#SốngẢo', '#ChillĐêm'].map((tag, i) => (
+                <button key={tag}>
+                  {tag}
+                </button>
+                ))}
+              </div>
+
+              {/* Danh sach dia diem doc */}
+              <h3>
+                <span>Điểm đến nổi bật</span>
+              </h3>
+              <div className='div13'>{places.map((place) => (
+                <div className='div131'key={place.id}>
+                  <div className='div1311'>
+                    <span>{place.category}</span>
+                    <h4>{place.name}</h4>
+                    <p>{place.address}</p>
+                  </div>
+                  <div className='div1312'>
+                    Khu vuc: {place.city}
+                  </div>
+                </div>
+              ))}
+              </div>
+
+            </section>
+
+            <aside>
+              <TarotWidget/>
+            </aside>
+          </div>
+        </main>
+        
+      ) }
     </div>
   );
 }

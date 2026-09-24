@@ -1,0 +1,72 @@
+.card {
+    background: #132238;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+.ctner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.ctner span {
+    font-size: 18px;
+}
+.ctner h3 {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+.ctner p {
+    text-align: center;
+    font-size: 8px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.tarotfront div {
+    width: 80%;
+    height: 85%;
+    border: 2px dashed var(--accent-cyan);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    opacity: 0.8;
+}
+.tarotfront span {
+    font-size: 12px;
+    color: var(--accent-cyan);
+    letter-spacing: 1px;
+}
+
+.tarotback .span1 {
+    font-size: 11px;
+    color: var(--accent-cyan);
+    letter-spacing: 1px;
+
+}
+.tarotback h4 {
+    font-size: 18px;
+    color: #fff;
+    margin: 8px 0 4px 0;
+}
+.tarotback .span2 {
+    font-size: 13px;
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+.tarotback p {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.4;
+    font-style: italic;
+}
+.tarotback .span3 {
+    margin-top: 16px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
