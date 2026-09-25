@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import AuthPage from './pages/AuthPage';
 import TarotWidget from './components/TarotWidget';
+import CollectionPage from './pages/CollectionPage';
 import './App.css';
 
 
@@ -9,6 +10,7 @@ function App() {
   const [places, setPlaces] = useState([]);
   const [currentUser, setCurrentUser] = useState(null);
   const [view, setView] = useState('home'); // 'home' hoặc 'auth'
+  
 
   //kiem tra trang thai dang nhap
   useEffect(() => {
@@ -20,7 +22,9 @@ function App() {
 
     //tai danh sach dia diem tu mysql
     axios.get('http://localhost:5000/api/places')
-      .then(res => setPlaces(res.data.data))
+      .then(res => {
+        // console.log('Du lieu tra ve:', res.data);
+        setPlaces(res.data.data)})
       .catch(err => console.error('Loi lay du lieu dia diem: ',err));
 
   }, []);
@@ -32,42 +36,27 @@ function App() {
     setView('home');
   };
 
-  return (
-    <div className='divnav'>
-      <nav className='nav'>
-        
-          <h2 onClick={() => setView('home')}>Tidimo</h2>
-          <ul className='navbar'>
-            <li className='sp1'>Trang chủ</li>
-            <li className='sp2'>Bản đồ & Bộ sưu tập</li>
-            <li className='sp3'>Sổ tay & Quỹ</li>
-          </ul>
-        
-        {/*User / Login*/}
-        <div>
-          {currentUser ? (
-            <div className='divspan'>
-              <span>Xin chào, <strong>{currentUser.full_name}</strong></span>
-              <button onClick={handleLogout}>Đăng xuất</button>
-            </div>
-          ) : (
-            <button className='signBtn'onClick={() => setView('auth')}>
-              Đăng nhập
-            </button>
-          )}
-        </div>
-      </nav>
-      
-      {/*Trang chinh hien thi noi dung*/}
-      {view === 'auth' ? (
-        <AuthPage onLoginSuccess={(user) => {
-          setCurrentUser(user);
-          setView('home');
-        }} />
-      ) : (
-        <main>
-          <div className='div1'>
-            <section>
+  function renderView() {
+    switch (view) {
+      case 'auth':
+        return (
+          <AuthPage onLoginSuccess={(user) => {
+            setCurrentUser(user);
+            setView('home');
+          }} />
+        );
+      case 'collection':
+        return <CollectionPage />;
+      // case 'notebook':
+      //   return <NotebookPage />;
+      default:
+        return (
+          
+            <main>
+              <div className='div1'>
+              <section>
+
+
               {/* {Banner hien thi dia diem noi bat} */}
               <div className='div11'>
                 <span>✦ Điểm đến tuần này</span>
@@ -96,7 +85,7 @@ function App() {
                     <p>{place.address}</p>
                   </div>
                   <div className='div1312'>
-                    Khu vuc: {place.city}
+                    Khu vực: {place.city}
                   </div>
                 </div>
               ))}
@@ -110,7 +99,39 @@ function App() {
           </div>
         </main>
         
-      ) }
+      );
+          
+    }
+  }
+
+  return (
+    <div className='divnav'>
+      <nav className='nav'>
+        
+          <h2 onClick={() => setView('home')}>Tidimo</h2>
+          <ul className='navbar'>
+            <li className='sp1' onClick={() => setView('home')}>Trang chủ</li>
+            <li className='sp2' onClick={() => setView('collection')}>Bộ sưu tập</li>
+            <li className='sp3' onClick={() => setView('notebook')}>Sổ tay & Quỹ</li>
+          </ul>
+        
+        {/*User / Login*/}
+        <div>
+          {currentUser ? (
+            <div className='divspan'>
+              <span>Xin chào, <strong>{currentUser.full_name}</strong></span>
+              <button onClick={handleLogout}>Đăng xuất</button>
+            </div>
+          ) : (
+            <button className='signBtn'onClick={() => setView('auth')}>
+              Đăng nhập
+            </button>
+          )}
+        </div>
+      </nav>
+      {/*Render thay doi view theo cac danh muc tren navbar*/}
+      {renderView()}
+      
     </div>
   );
 }

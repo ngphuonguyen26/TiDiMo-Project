@@ -1,0 +1,124 @@
+//Collection Page - Bo suu tap
+import { useState, useEffect } from "react";
+import axios from 'axios';
+import styles from './Collection.module.css'; 
+
+function CollectionPage() {
+    //state de loc & search
+  const [places, setPlaces] = useState([]);
+  const [selectedCity, setSeletedCity] = useState('ALL');
+  const [selectedCategory, setSelectedCategory] = useState('ALL');
+  const [searchKeyword, setSearchKeyword] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  //danh sach tags danh muc
+  const categoryTags = [
+    {label: 'Tất cả', value: 'ALL'},
+    {label: 'Cà phê & Check-in', value: 'CAFE'},
+    {label: 'Điểm tham quan', value: 'SIGHTSEEING'},
+    {label: 'Trải nghiệm vui chơi', value: 'EXPERIENCE'}
+  ]
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    fetchPlaces();
+  };
+
+  //ham goi API lay danh sach dia diem theo dieu kien loc
+  const fetchPlaces = async () => {
+    setLoading(true);
+    try {
+      const res = await axios.get('http://localhost:5000/api/places', {
+        params: {
+          city: selectedCity,
+          category: selectedCategory,
+          search: searchKeyword
+        }
+      });
+      setPlaces(res.data.data);
+
+    } catch(err) {
+      console.error('Loi lay du lieu ve dia diem: ', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+  //tu dong goi API moi khi doi thanh pho hoac danh muc
+  useEffect(() => {
+    fetchPlaces();
+  }, [selectedCity, selectedCategory]);
+
+
+  return (
+    <div className={styles.mainFilter}>
+        {/*Bo loc & Danh sach -> Tim kiem va chon khu vuc*/}
+              <div className={styles.searchBar}>
+                <form onSubmit={handleSearchSubmit}>
+                  <select value={selectedCity}
+                    onChange={(e) => setSeletedCity(e.target.value)}
+                  >
+                    <option value="ALL">Tất cả các khu vực</option>
+                    <option value="Huế">Huế</option>
+                    <option value="Đà Nẵng">Đà Nẵng</option>
+                  </select>
+
+                  {/*Input Search*/}
+                  <input type="text"
+                    value={searchKeyword}
+                    onChange={(e) => setSearchKeyword(e.target.value)}
+                    placeholder="Tìm tên quán, món ăn, địa chỉ..."
+                  />
+                  <button type="submit">Tìm kiếm</button>
+                </form>
+                {/*Tags Danh muc category*/}
+                <div className={styles.tagsCategory}>
+                  {categoryTags.map((cat) => {
+                    const isActive = selectedCategory === cat.value;
+                    return (
+                      <button
+                        key={cat.value}
+                        type="button"
+                        onClick={() => setSelectedCategory(cat.value)}
+                      >
+                        {cat.label}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+              
+              {/*Show ra ket qua dia diem*/}
+              <div className={styles.resultSearch}>
+                <h3>Điểm đến tìm thấy</h3>
+              </div>
+
+              {loading ? (
+                <p style={{color: 'var(--text-muted)'}}>Đang tìm kiếm...</p>
+              ) : places.length === 0 ? (
+                <div  style={{ textAlign: 'center', padding: '40px', backgroundColor: 'var(--bg-card)', borderRadius: '12px' }}>
+                  <p style={{ color: 'var(--text-muted)' }}>Không tìm thấy</p>
+                </div>
+              ) : (
+                <div className={styles.successLoading}>
+                  {places.map((place) => (
+                    <div className={styles.sL1} key={place.id}>
+                      <div className={styles.sL2}>
+                        <span>{place.category}</span>
+                        <h4>{place.name}</h4>
+                        <p>{place.address}</p>
+                      </div>
+                      <div className={styles.sL3}>
+                        {place.city}
+                      </div>
+                    </div>
+                  ))}
+                </div> 
+              )}
+    </div>
+  )
+}
+         
+export default CollectionPage;
+              
+              
+              

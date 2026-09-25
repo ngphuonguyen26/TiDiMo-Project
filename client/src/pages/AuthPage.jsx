@@ -104,7 +104,6 @@ function AuthPage({ onLoginSuccess }) {
     </div>
   );
  
-  
 }
 
 export default AuthPage;

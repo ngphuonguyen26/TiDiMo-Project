@@ -141,10 +141,10 @@ main {
   justify-content: space-between;
 }
 .div1311 span{
-  font-size: 11px; margin: 6px; color: #fff;
+  font-size: 11px; margin: 6px; color: #132238; font-weight: 200;
 }
 .div1311 h4 {
-  font-size: 16px;   margin: 6px 0; color: #fff;
+  font-size: 16px;   margin: 6px 0; color: #132238;
 }
 .div1311 p {
   font-size: 13px; color: var(--text-muted);

@@ -1,0 +1,98 @@
+.mainFilter {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    align-items: start;
+}
+
+.searchBar {
+    background-color: var(--bg-card);
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid var(--border-glow);
+}
+
+.searchBar form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.searchBar select {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: #0b1329;
+    border: 1px solid #334155;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+.searchBar input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: #0b1329;
+    border: 1px solid #334155;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+}
+.searchBar button {
+    padding: 10px 24px;
+    border-radius: 10px;
+    background-color: var(--accent-cyan);
+    color: #070d1e;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+.tagsCategory {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+.tagsCategory button {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--accent-cyan);
+    background-color: rgba(45, 212, 191, 0.15);
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.resultSearch {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+}
+.resultSearch h3 {
+    font-size: 18px; color: #fff;
+}
+.successLoading {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+.sL1 {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.sL2 span {
+    font-size: 11px;   color: var(--accent-cyan);    font-weight: 600;
+}
+.sL2 h4 {
+    font-size: 16px;    margin: 6px 0;    color: #fff;
+}
+.sL2 p {
+    font-size: 13px;  color: var(--text-muted);
+}
+.sL3 {
+    margin-top: 16px; padding-top: 10px; border-top: 1px solid #1e293b;
+    font-size: 12px; color: #38bdf8;
+}
