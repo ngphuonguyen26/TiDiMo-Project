@@ -3,6 +3,8 @@ import axios from 'axios';
 import AuthPage from './pages/AuthPage';
 import TarotWidget from './components/TarotWidget';
 import CollectionPage from './pages/CollectionPage';
+import TripPlannerPage from './pages/TripPlannerPage';
+
 import './App.css';
 
 
@@ -47,8 +49,8 @@ function App() {
         );
       case 'collection':
         return <CollectionPage />;
-      // case 'notebook':
-      //   return <NotebookPage />;
+      case 'plannertrip':
+        return <TripPlannerPage />;
       default:
         return (
           

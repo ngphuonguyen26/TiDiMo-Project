@@ -11,14 +11,18 @@ require('./config/db');
 //add2: import route dia diem
 const placeRoutes = require('./routes/placeRoutes')
 
+const tripRoutes = require('./routes/tripRoutes');
+
 const app = express();
 
 app.use(cors()); //cho phep react goi api ma ko bi chan loi
 app.use(express.json()); //server doc file json gui len tu client
 
-app.use('/api/auth', authRoutes)
+app.use('/api/auth', authRoutes);
 
 app.use('/api/places', placeRoutes);  //    http://localhost:5000/api/places
+
+app.use('/api/trips', tripRoutes);
 
 app.get('/', (req, res) => {
     res.send('Server dang chay!');
