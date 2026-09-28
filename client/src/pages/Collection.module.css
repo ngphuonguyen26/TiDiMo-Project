@@ -1,5 +1,5 @@
 .mainFilter {
-    display: grid;
+    display: inline-block;
     grid-template-columns: 1fr 320px;
     gap: 32px;
     align-items: start;
@@ -8,6 +8,7 @@
 .searchBar {
     background-color: var(--bg-card);
     padding: 16px;
+    max-width: 800px;
     border-radius: 16px;
     border: 1px solid var(--border-glow);
 }
@@ -63,11 +64,10 @@
     font-weight: 600;
     transition: all 0.2s;
 }
-.resultSearch {
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
-}
 .resultSearch h3 {
-    font-size: 18px; color: #fff;
+    align-items: center; margin-bottom: 16px;
+    padding: 16px;
+    font-size: 18px; color: #1e293b;
 }
 .successLoading {
     display: grid;
@@ -87,7 +87,7 @@
     font-size: 11px;   color: var(--accent-cyan);    font-weight: 600;
 }
 .sL2 h4 {
-    font-size: 16px;    margin: 6px 0;    color: #fff;
+    font-size: 16px;    margin: 6px 0;    color: #0b1329;
 }
 .sL2 p {
     font-size: 13px;  color: var(--text-muted);

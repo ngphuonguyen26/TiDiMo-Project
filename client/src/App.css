@@ -28,13 +28,11 @@
   font-size: 16px;
   color: var(--text-muted);
 }
-.sp1 {
+.sp1, .sp2, .sp3 {
   color: var(--accent-cyan);   cursor: pointer;   font-weight: 500;
 }
-.sp2, .sp3 {
-  cursor: pointer;
-}
-.sp2:hover, .sp3:hover {
+
+.sp1:hover, .sp2:hover, .sp3:hover {
   color: #fff;
 }
 

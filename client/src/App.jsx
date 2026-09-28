@@ -4,6 +4,7 @@ import AuthPage from './pages/AuthPage';
 import TarotWidget from './components/TarotWidget';
 import CollectionPage from './pages/CollectionPage';
 import TripPlannerPage from './pages/TripPlannerPage';
+import NoteBook from './pages/NoteBook';
 
 import './App.css';
 
@@ -51,6 +52,8 @@ function App() {
         return <CollectionPage />;
       case 'plannertrip':
         return <TripPlannerPage />;
+      case 'notebook':
+        return <NoteBook/>;
       default:
         return (
           
@@ -114,7 +117,8 @@ function App() {
           <ul className='navbar'>
             <li className='sp1' onClick={() => setView('home')}>Trang chủ</li>
             <li className='sp2' onClick={() => setView('collection')}>Bộ sưu tập</li>
-            <li className='sp3' onClick={() => setView('notebook')}>Sổ tay & Quỹ</li>
+            <li className='sp3' onClick={() => setView('plannertrip')}>Kế hoạch chuyến đi</li>
+            <li className='sp4' onClick={() => setView('notebook')}>Sổ tay du lịch</li>
           </ul>
         
         {/*User / Login*/}
