@@ -12,7 +12,7 @@ exports.createTrip = async (req, res) => {
     }
     try {
         //sinh ma ngau nhien de chia se
-        const share_code = 'trip_' + Math.random().toString(36).substring(2, 9);
+        const share_code = 'trip_' + Math.random().toString(36).substring(2, 5);
 
         const [result] = await db.query(
             'INSERT INTO trips (creator_id, title, start_date, end_date, invite_code) VALUES (?,?,?,?,?)',
@@ -40,10 +40,10 @@ exports.getUserTrips = async (req, res) => {
     const userId = req.user.id;
     try {
         const [trips] = await db.query (
-            'SELECT * FROM trip_members WHERE user_id = ? ORDER BY joined_at DESC', [userId]
+            'SELECT * FROM trips WHERE creator_id = ?', [userId]
         );
-        res.status(200).json({success: true, data: trip_members});
-    } catch {
+        res.status(200).json({success: true, data: trips});
+    } catch(error) {
         console.error('Loi truy xuat du lieu: ', error);
     }
 };
@@ -86,10 +86,16 @@ exports.getTripDetail = async (req, res) => {
                 message: 'Khong tim thay chuyen di'
             });
         }
-        //join bang itenerary_items voi bang trip_members
-        const sql = ``;
+        //join bang itinerary_items voi places
+        const sql = `
+            SELECT it.id, it.day_number, it.note, p.name, p.address, p.category, p.city
+            FROM itinerary_items it
+            JOIN places p ON it.place_id = p.id
+            WHERE it.trip_id = ?
+            ORDER BY it.day_number ASC, it.id ASC
+        `;
         
-        //code tiep vi database no roi dcm =)) t chiu luon
+        
         const [details] = await db.query(sql, [id]);
 
         res.status(200).json({

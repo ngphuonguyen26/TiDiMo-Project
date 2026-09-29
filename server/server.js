@@ -22,7 +22,7 @@ app.use('/api/auth', authRoutes);
 
 app.use('/api/places', placeRoutes);  //    http://localhost:5000/api/places
 
-app.use('/api/trips', tripRoutes);
+app.use('/api/trips', tripRoutes); //   http://localhost:5000/api/trips
 
 app.get('/', (req, res) => {
     res.send('Server dang chay!');

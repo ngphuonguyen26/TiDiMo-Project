@@ -43,6 +43,45 @@ function CollectionPage() {
       setLoading(false);
     }
   };
+
+  const handleAddToTrip = async (placeId) => {
+      const token = localStorage.getItem('token');
+      if(!token) {
+        alert('Ban can dang nhap de them vao chuyen di');
+        //set view auth
+        return;
+      }
+      
+      const day = prompt('Bạn muốn thêm địa điểm này vào ngày mấy? (vd: 1, 2)');
+      if(!day) return;
+
+      try {
+        const tripsRes = await axios.get('http://localhost:5000/api/trips/my-trips', {
+          headers: { Authorization: `Bearer ${token}`}
+        });
+
+        if (tripsRes.data.data.length === 0) {
+          alert('Ban chua co chuyen di nao!');
+          //set view tripplaner
+          return;
+        }
+
+        const tripId = tripsRes.data.data[0].id;
+
+        await axios.post(
+          'http://localhost:5000/api/trips/add-places',
+          { trip_id: tripId, place_id: placeId, day_number: parseInt(day)},
+          {headers: {Authorization: `Bearer ${token}`}}
+
+        );
+        alert('Đã thêm thành công vào lịch trình!');
+      } catch(error) {
+        console.error(error);
+        alert('Co loi xay ra khi them vao chuyen di');
+      }
+
+    }
+
   //tu dong goi API moi khi doi thanh pho hoac danh muc
   useEffect(() => {
     fetchPlaces();
@@ -110,6 +149,9 @@ function CollectionPage() {
                       <div className={styles.sL3}>
                         {place.city}
                       </div>
+                      <button onClick={() => handleAddToTrip(place.id)} className={styles.btnAdd}>
+                        + Thêm vào chuyến đi
+                      </button>
                     </div>
                   ))}
                 </div> 

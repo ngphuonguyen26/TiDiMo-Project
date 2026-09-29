@@ -6,6 +6,8 @@ function TripPlannerPage() {
     const [selectedTrip, setSelectedTrip] = useState(null);
     const [tripSchedule, setTripSchedule] = useState([]);
     const [newTitle, setNewTitle] = useState('');
+    const [startDate, setStartDate] = useState('');
+    const [endDate, setEndDate] = useState('');
     const [loading, setLoading] = useState(false);
 
     const token = localStorage.getItem('token');
@@ -22,7 +24,7 @@ function TripPlannerPage() {
                 loadTripDetail(res.data.data[0].id)
             }
         } catch (error) {
-            console.error('Loi lay du lieu trips:',err)
+            console.error('Loi lay du lieu trips:',error)
         }
     };
     //lay chi tiet lich trinh cua mot chuyen di
@@ -31,8 +33,8 @@ function TripPlannerPage() {
             const res = await axios.get(`http://localhost:5000/api/trips/${tripId}`);
             setSelectedTrip(res.data.trip);
             setTripSchedule(res.data.schedule);
-        } catch(err) {
-            console.error('Loi lay chi tiet trip:',err)
+        } catch(error) {
+            console.error('Loi lay chi tiet trip:',error)
         }
     };
 
@@ -48,10 +50,14 @@ function TripPlannerPage() {
         try {
             setLoading(true);
             await axios.post('http://localhost:5000/api/trips',
-                {title: newTitle},
+                {title: newTitle,
+                start_date: startDate,
+                end_date: endDate}, 
                 {headers: {Authorization: `Bearer ${token}`}}
             );
             setNewTitle('');
+            setStartDate('');
+            setEndDate('');
             fetchMyTrips();
         } catch (error) {
             alert(err.response?.data?.message || 'Khong the tao chuyen di');
@@ -68,7 +74,7 @@ function TripPlannerPage() {
         return acc;
     }, {});
 
-
+    
     
 
     if(!token) {
@@ -83,13 +89,13 @@ function TripPlannerPage() {
     <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '30px 20px', width: '100%' }}>
       <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '30px', alignItems: 'start' }}>
         
-        {/* CỘT TRÁI: DANH SÁCH CHUYẾN ĐI & NÚT TẠO MỚI */}
-        <aside style={{ backgroundColor: 'var(--bg-card)', padding: '20px', borderRadius: '16px', border: '1px solid var(--border-glow)' }}>
+        
+        <aside style={{backgroundColor: 'var(--bg-card)', padding: '20px', borderRadius: '16px', border: '1px solid var(--border-glow)' }}>
           <h3 style={{ fontSize: '18px', color: 'var(--accent-cyan)', marginBottom: '16px' }}>
             Chuyến Đi Của Bạn ✈️
           </h3>
 
-          <form onSubmit={handleCreateTrip} style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
+          <form onSubmit={handleCreateTrip} style={{ display: 'flex', fontFamily: "Arial, Helvetica, sans-serif" ,flexDirection: 'column', gap: '8px', marginBottom: '20px' }}>
             <input
               type="text"
               placeholder="VD: Huế 3N2Đ Chill..."
@@ -106,6 +112,15 @@ function TripPlannerPage() {
                 outline: 'none'
               }}
             />
+            <div style={{display: 'flex',fontSize: '13px', gap: '8px'}}>
+              <label style={{color: '#0b1329'}}>Ngày bắt đầu: </label>
+              <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)}/>
+            </div >
+            <div style={{display: 'flex',fontSize: '13px', gap: '8px'}}>
+              <label style={{color: '#0b1329'}}>Ngày kết thúc: </label>
+              <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)}/>
+            </div>
+            
             <button
               type="submit"
               disabled={loading}
