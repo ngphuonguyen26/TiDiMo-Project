@@ -1,11 +1,16 @@
 const db = require('../config/db');
 
+//chua viet cau lenh truy van =)))
 // lay danh sach
 exports.getAllGuides = async (req, res) => {
     try {
-        const sql = ``; //viet cau lenh truy van
+        const sql = `SELECT g.*, u.full_name as author_name 
+        FROM guides g 
+        JOIN users u ON g.user_id = u.id
+        ORDER BY created_at DESC
+        `; //viet cau lenh truy van
         const [guides] = await db.query(sql);
-        res.statuts(200).json({
+        res.status(200).json({
             success: true, data: guides
         });
     } catch (error) {
@@ -17,7 +22,11 @@ exports.getAllGuides = async (req, res) => {
 exports.getGuideDetail = async (req, res) => {
         const {id} = req.params;
         try {
-            const sql = ``;
+            const sql = `SELECT g.*, u.full_name as author_name 
+            FROM guides g 
+            JOIN users u ON g.user_id = u.id
+            WHERE g.id = ?
+            `;
             const [guides] = await db.query(sql, [id]);
             if(guides.length === 0) {
                 return res.status(404).json({
@@ -35,7 +44,7 @@ exports.getGuideDetail = async (req, res) => {
 }
 //tao bai viet can chia se - ko yeu cau token (authmiddleware)
 exports.createGuide = async (req, res) => {
-    const {title, category, content, step_order} = req.body;
+    const {title, category, content} = req.body;
     const userId = req.user.id;
 
     if(!title || !category || !content) {
@@ -47,8 +56,8 @@ exports.createGuide = async (req, res) => {
     //category: flight, bus, solo_tips, safety
     //sua database: k co user_id - nguoi tao bai viet ??
     try {
-        const [result] = await db.query ('INSERT INTO guides (user_id, title, category, content, step_oder) VALUES (?,?,?,?,?)',
-            [userId, title, category, content, step_order]
+        const [result] = await db.query ('INSERT INTO guides (title, category, content, user_id) VALUES (?,?,?,?)',
+            [title, category, content, userId]
         );
 
         res.status(201).json({

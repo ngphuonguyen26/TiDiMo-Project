@@ -13,6 +13,7 @@ function GuideBook() {
     const [content, setContent] = useState('');
 
     //khong yeu cau dang nhap
+    const token = localStorage.getItem('token');
 
     const fetchGuides = async () => {
         try {
@@ -70,7 +71,7 @@ function GuideBook() {
           style={{
             padding: '10px 20px',
             borderRadius: '20px',
-            backgroundColor: 'var(--accent-cyan)',
+            backgroundColor: 'var(--accent--cyan)',
             color: '#070d1e',
             border: 'none',
             fontWeight: '600',
@@ -85,10 +86,10 @@ function GuideBook() {
       {/* 2. Modal Tạo bài viết */}
       {isCreate && (
         <div style={{
-          backgroundColor: 'var(--bg-card)',
+          backgroundColor: 'var(--bg--card)',
           padding: '24px',
           borderRadius: '16px',
-          border: '1px solid var(--accent-cyan)',
+          border: '1px solid var(--accent--cyan)',
           marginBottom: '32px'
         }}>
           <h3 style={{ color: '#fff', marginBottom: '16px', fontSize: '18px' }}>Chia Sẻ Kinh Nghiệm Của Bạn</h3>
@@ -103,7 +104,7 @@ function GuideBook() {
             />
             <input
               type="text"
-              placeholder="Tóm tắt ngắn (1-2 câu miêu tả cốt lõi)"
+              placeholder="Flight/Solo tips/Bus/Time"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               required
@@ -139,7 +140,7 @@ function GuideBook() {
 
       {/* 3. Chi tiết 1 bài viết (Nếu đang bấm vào xem) */}
       {activeGuide ? (
-        <div style={{ backgroundColor: 'var(--bg-card)', padding: '32px', borderRadius: '16px', border: '1px solid var(--border-glow)' }}>
+        <div style={{ backgroundColor: 'var(--bg--card)', padding: '32px', borderRadius: '16px', border: '1px solid var(--border-glow)' }}>
           <button
             onClick={() => setActiveGuide(null)}
             style={{ marginBottom: '20px', background: 'transparent', border: 'none', color: 'var(--accent-cyan)', cursor: 'pointer', fontSize: '14px' }}
@@ -165,7 +166,7 @@ function GuideBook() {
               key={item.id}
               onClick={() => setActiveGuide(item)}
               style={{
-                backgroundColor: 'var(--bg-card)',
+                backgroundColor: 'var(--bg--card)',
                 borderRadius: '14px',
                 border: '1px solid #1e293b',
                 overflow: 'hidden',
@@ -181,9 +182,7 @@ function GuideBook() {
                 <h3 style={{ fontSize: '17px', color: '#fff', margin: '0 0 10px 0', lineHeight: '1.4' }}>
                   {item.title}
                 </h3>
-                <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: '1.5', margin: 0, flex: 1 }}>
-                  {item.summary}
-                </p>
+                
                 <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #1e293b', fontSize: '12px', color: '#64748b' }}>
                   ✍️ {item.author_name}
                 </div>
