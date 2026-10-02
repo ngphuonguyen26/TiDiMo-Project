@@ -1,8 +1,8 @@
 .mainFilter {
     display: inline-block;
-    grid-template-columns: 1fr 320px;
-    gap: 32px;
+    gap: 48px;
     align-items: start;
+    padding: 20px;
 }
 
 .searchBar {

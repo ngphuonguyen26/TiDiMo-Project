@@ -71,7 +71,7 @@ function GuideBook() {
           style={{
             padding: '10px 20px',
             borderRadius: '20px',
-            backgroundColor: 'var(--accent--cyan)',
+            backgroundColor: 'var(--accent-cyan)',
             color: '#070d1e',
             border: 'none',
             fontWeight: '600',
@@ -89,7 +89,7 @@ function GuideBook() {
           backgroundColor: 'var(--bg--card)',
           padding: '24px',
           borderRadius: '16px',
-          border: '1px solid var(--accent--cyan)',
+          border: '1px solid var(--accent-cyan)',
           marginBottom: '32px'
         }}>
           <h3 style={{ color: '#fff', marginBottom: '16px', fontSize: '18px' }}>Chia Sẻ Kinh Nghiệm Của Bạn</h3>

@@ -50,3 +50,24 @@ exports.getAllPlaces = async (req, res) => {
         });
     }
 };
+
+exports.getPlaceDetail = async (req, res) => {
+    const {id} = req.params;
+    try {
+        const sql = `SELECT * FROM places
+        WHERE id = ?`;
+        const [places] = await db.query(sql, [id]);
+        if(places.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Khong tim thay dia diem"
+            })
+        }
+        res.status(200).json({
+            success: true, data: guides[0]
+        }); //lay dia diem gan nhat
+    } catch (error) {
+        console.error("Loi lay dia diem: ", error);
+        res.status(500).json({success: false, message: "Loi server"});
+    }
+}

@@ -6,6 +6,7 @@ import styles from './Collection.module.css';
 function CollectionPage() {
     //state de loc & search
   const [places, setPlaces] = useState([]);
+  const [activePlace, setActivePlace] = useState(null);
   const [selectedCity, setSeletedCity] = useState('ALL');
   const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [searchKeyword, setSearchKeyword] = useState('');
@@ -126,7 +127,31 @@ function CollectionPage() {
                 </div>
               </div>
               
-              {/*Show ra ket qua dia diem*/}
+              
+
+              
+   
+    {activePlace ? (
+      <div  style={{ backgroundColor: 'var(--bg--card)', padding: '32px', borderRadius: '16px', border: '1px solid var(--border-glow)' }}>
+        <button 
+          onClick={() => setActivePlace(null)}
+          style={{ marginBottom: '20px', background: 'transparent', border: 'none', color: 'var(--accent-cyan)', cursor: 'pointer', fontSize: '14px' }}
+          >← Quay lại danh sách
+        </button>
+        
+    <h1 style={{ fontSize: '26px', color: '#fff', margin: '8px 0' }}>{activePlace.name}</h1>
+    <p style={{ color: 'var(--text-muted)', fontSize: '14px' }}>📍 {activePlace.address}, {activePlace.city}</p>
+    <p style={{ color: '#cbd5e1', fontSize: '14px', lineHeight: 1.6, margin: '16px 0' }}>{activePlace.description}</p>
+    <div style={{ display: 'flex', gap: '20px', fontSize: '13px', color: 'var(--text-muted)' }}>
+      <span>⭐ {activePlace.rating_avg}</span>
+      <span>💰 {activePlace.price_min} - {activePlace.price_max}đ</span>
+      <span>🕒 {activePlace.best_time_slot}</span>
+    </div>
+
+      </div>
+    ) : (
+      <div>
+      {/*Show ra ket qua dia diem*/}
               <div className={styles.resultSearch}>
                 <h3>Điểm đến tìm thấy</h3>
               </div>
@@ -140,7 +165,7 @@ function CollectionPage() {
               ) : (
                 <div className={styles.successLoading}>
                   {places.map((place) => (
-                    <div className={styles.sL1} key={place.id}>
+                    <div className={styles.sL1} onClick={() => setActivePlace(place)} key={place.id}>
                       <div className={styles.sL2}>
                         <span>{place.category}</span>
                         <h4>{place.name}</h4>
@@ -156,8 +181,11 @@ function CollectionPage() {
                   ))}
                 </div> 
               )}
+              </div>
+      
+    )}
     </div>
-  )
+  );
 }
          
 export default CollectionPage;
