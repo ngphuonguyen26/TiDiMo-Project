@@ -70,3 +70,51 @@ exports.createGuide = async (req, res) => {
         res.status(500).json({success: false, message: 'Loi server'});
     }
 }
+
+//chinh sua bai viet (cua minh)
+exports.updateGuide = async (req, res) => {
+    const {title, category, content} =  req.body;
+    const userId = req.user.id;
+
+    if(!title || !category || !content) {
+        return res.status(400).json({
+            success: false,
+            message: 'Vui long dien day du tieu de, danh muc va noi dung'
+        })
+    }
+    try {
+        const sql = `UPDATE guides SET (title, category, content) VALUES (?,?,?) WHERE user_id = ?`;
+        const [result] = await db.query (sql, [userId]);
+
+        res.status(201).json({
+            success: true,
+            message: 'Chia se bai viet thanh cong!',
+            guideId: result.insertId
+        })
+    } catch (error) {
+        console.error('Loi cap nhat bai viet', error);
+        res.status(500).json({success: false, message: 'Loi server'});
+    }
+}
+
+//xoa bai viet
+
+exports.deleteGuide = async (req, res) => {
+    const {id} = req.params;
+        try {
+            const sql = `DELETE * FROM guides WHERE id = ?
+            `;
+            const [guides] = await db.query(sql, [id]);
+            if(guides.length === 0) {
+                return res.status(404).json({
+                    success: false, message: 'Khong co bai viet can xoa'
+                })
+            }
+            res.status(200).json({
+                success: true, message: 'Da xoa bai viet thanh cong'
+            }); 
+        } catch(error) {
+            console.error('Loi xoa bai viet: ', error);
+            res.status(500).json({success: false, message: 'Loi server'});
+        }
+}
