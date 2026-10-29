@@ -106,18 +106,18 @@ function TripPlannerPage() {
                 padding: '8px 12px',
                 borderRadius: '8px',
                 border: '1px solid #334155',
-                backgroundColor: '#0b1329',
-                color: '#fff',
+                backgroundColor: '#ffffff',
+                color: 'var(--text-main)',
                 fontSize: '13px',
                 outline: 'none'
               }}
             />
             <div style={{display: 'flex',fontSize: '13px', gap: '8px'}}>
-              <label style={{color: '#0b1329'}}>Ngày bắt đầu: </label>
+              <label style={{color: '#ffffff'}}>Ngày bắt đầu: </label>
               <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)}/>
             </div >
             <div style={{display: 'flex',fontSize: '13px', gap: '8px'}}>
-              <label style={{color: '#0b1329'}}>Ngày kết thúc: </label>
+              <label style={{color: '#ffffff'}}>Ngày kết thúc: </label>
               <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)}/>
             </div>
             
@@ -203,10 +203,10 @@ function TripPlannerPage() {
                           <div
                             key={idx}
                             style={{
-                              backgroundColor: '#0b1329',
+                              backgroundColor: '#ffffff',
                               padding: '12px 16px',
                               borderRadius: '8px',
-                              border: '1px solid #1e293b'
+                              border: '1px solid var(--border-subtle)'
                             }}
                           >
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>

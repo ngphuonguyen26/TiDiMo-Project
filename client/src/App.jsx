@@ -5,6 +5,7 @@ import TarotWidget from './components/TarotWidget';
 import CollectionPage from './pages/CollectionPage';
 import TripPlannerPage from './pages/TripPlannerPage';
 import GuideBook from './pages/GuideBook';
+import ProfilePage from './pages/ProfilePage';
 
 import './App.css';
 
@@ -53,7 +54,11 @@ function App() {
       case 'plannertrip':
         return <TripPlannerPage />;
       case 'guidebook':
-        return <GuideBook/>;
+        /* Truyền currentUser vào để kiểm tra quyền sửa/xóa bài viết */
+        return <GuideBook currentUser={currentUser} />;
+      case 'profilepage':
+        /* Truyền currentUser và hàm callback cập nhật state cho App */
+        return <ProfilePage currentUser={currentUser} />;
       default:
         return (
           
@@ -121,15 +126,24 @@ function App() {
             <li className='sp4' onClick={() => setView('guidebook')}>Sổ tay du lịch</li>
           </ul>
         
-        {/*User / Login*/}
+        {/* User / Login */}
         <div>
           {currentUser ? (
             <div className='divspan'>
-              <span>Xin chào, <strong>{currentUser.full_name}</strong></span>
+              <span>
+                Xin chào,{' '}
+                <strong
+                  onClick={() => setView('profilepage')}
+                  style={{ cursor: 'pointer', color: 'var(--accent-cyan)' }}
+                  title="Nhấn để tùy chỉnh trang cá nhân"
+                >
+                  {currentUser.full_name}
+                </strong>
+              </span>
               <button onClick={handleLogout}>Đăng xuất</button>
             </div>
           ) : (
-            <button className='signBtn'onClick={() => setView('auth')}>
+            <button className='signBtn' onClick={() => setView('auth')}>
               Đăng nhập
             </button>
           )}

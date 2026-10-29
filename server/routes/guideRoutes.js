@@ -9,4 +9,6 @@ router.post('/',authMiddleware, guideController.createGuide);
 
 router.get('/:id',guideController.getGuideDetail);
 
+router.put('/:id', authMiddleware, guideController.updateGuide);
+router.delete('/:id', authMiddleware, guideController.deleteGuide);
 module.exports = router;

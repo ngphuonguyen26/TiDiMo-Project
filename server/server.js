@@ -29,6 +29,9 @@ app.use('/api/trips', tripRoutes); //   http://localhost:5000/api/trips
 
 app.use('/api/guides', guideRoutes); //http://localhost:5000/api/guides
 
+const userRoutes = require('./routes/userRoutes');
+app.use('/api/users', userRoutes);
+
 app.get('/', (req, res) => {
     res.send('Server dang chay!');
 });

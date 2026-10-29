@@ -73,29 +73,41 @@ exports.createGuide = async (req, res) => {
 
 //chinh sua bai viet (cua minh)
 exports.updateGuide = async (req, res) => {
-    const {title, category, content} =  req.body;
-    const userId = req.user.id;
+  const { id } = req.params;
+  const { title, category, content } = req.body;
+  const userId = req.user.id; // Lấy từ authMiddleware
 
-    if(!title || !category || !content) {
-        return res.status(400).json({
-            success: false,
-            message: 'Vui long dien day du tieu de, danh muc va noi dung'
-        })
-    }
-    try {
-        const sql = `UPDATE guides SET (title, category, content) VALUES (?,?,?) WHERE user_id = ?`;
-        const [result] = await db.query (sql, [userId]);
+  if (!title || !category || !content) {
+    return res.status(400).json({ success: false, message: 'Vui lòng điền đủ tiêu đề, thể loại và nội dung' });
+  }
 
-        res.status(201).json({
-            success: true,
-            message: 'Chia se bai viet thanh cong!',
-            guideId: result.insertId
-        })
-    } catch (error) {
-        console.error('Loi cap nhat bai viet', error);
-        res.status(500).json({success: false, message: 'Loi server'});
+  try {
+    // 1. Kiểm tra bài viết có tồn tại và thuộc về user không
+    const [existing] = await db.query('SELECT * FROM guides WHERE id = ?', [id]);
+    if (existing.length === 0) {
+      return res.status(404).json({ success: false, message: 'Bài viết không tồn tại' });
     }
-}
+    if (existing[0].user_id !== userId) {
+      return res.status(403).json({ success: false, message: 'Bạn không có quyền sửa bài viết này' });
+    }
+
+    // 2. Chạy câu lệnh UPDATE với đúng cú pháp SET cot1 = ?, cot2 = ?
+    await db.query(
+      `UPDATE guides 
+       SET title = ?, category = ?, content = ? 
+       WHERE id = ? AND user_id = ?`,
+      [title, category, content, id, userId]
+    );
+
+    res.status(200).json({ 
+      success: true, 
+      message: 'Cập nhật bài viết thành công' 
+    });
+  } catch (error) {
+    console.error('Lỗi update guide:', error);
+    res.status(500).json({ success: false, message: 'Lỗi server' });
+  }
+};
 
 //xoa bai viet
 
